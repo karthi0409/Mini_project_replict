@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/index.py",
+      "use": "@vercel/python"
+    },
+    {
+      "src": "client/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/index.py"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/client/$1"
+    }
+  ],
+  "env": {
+    "TWILIO_ACCOUNT_SID": "@twilio_account_sid",
+    "TWILIO_AUTH_TOKEN": "@twilio_auth_token", 
+    "TWILIO_PHONE_NUMBER": "@twilio_phone_number",
+    "SESSION_SECRET": "@session_secret",
+    "DATABASE_URL": "@database_url"
+  },
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 10
+    }
+  }
+}
